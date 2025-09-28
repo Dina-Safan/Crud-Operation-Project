@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+   
+    <title>CRUD Operation</title>
+    <link rel="stylesheet" href="./CSS/all.min.css">
+    <link rel="stylesheet" href="./CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="./CSS/style.css">
+     <script src="./JS/index.js" defer ></script>
+  
+</head>
+<body>
+
+
+<main>
+  <div class="container">
+   <div class="d-flex justify-content-between align-items-center  flex-row-reverse">
+     <i id="darkModeIcon" class="fa-solid fa-moon fs-3 "></i>
+     <i id="lightModeIcon" class="fa-solid fa-sun fs-3 text-white d-none"></i>
+     <h1 class="text-center my-5 ">Product Management System</h1>
+   </div>
+     <form>
+       <div class="form-floating mb-3 ">
+        <input type="text" class="form-control" id="productNameInput" placeholder="productNameInput" oninput="validateForm(NameValidation,productNameInput)">
+        <label for="productNameInput">Product Name</label>
+        <p class="text-danger ms-3 mt-2 d-none">* Name must be between 3 to 20 letters</p>
+      </div>
+
+    <div class="form-floating mb-3">
+      <select class="form-select" id="productCategoriesSelect" aria-label="productCategoriesSelect" onchange="validateSelect(productCategoriesSelect)">
+        <option disabled selected hidden ></option>
+        <option value="Laptop">Laptop</option>
+        <option value="Camera">Camera</option>
+        <option value="Phone">Phone</option>
+        <option value="Printer">Printer</option>
+        <option value="Smart-Watch">Smart-Watch</option>
+        <option value="TV">TV</option>
+      </select>
+      <label for="productCategoriesSelect">Categories</label>
+       <p class="text-danger ms-3 mt-2 d-none">* Please select a category</p>
+    </div>
+
+     <div class="form-floating mb-3 ">
+        <input type="number" class="form-control" id="productPriceInput" placeholder="productPriceInput" oninput="validateForm(PriceValidation,productPriceInput)">
+        <label for="productPriceInput">Product Price</label>
+         <p class="text-danger ms-3 mt-2 d-none " >* Price must be between 1 to 100 </p>
+      </div>
+
+      <div class="form-floating mb-3">
+        <textarea class="form-control" placeholder="Description" id="productDescriptionInput" minlength="10" maxlength="100"  style="height: 100px;" oninput="validateForm(DescriptionValidation,productDescriptionInput)"></textarea>
+        <label for="productDescriptionInput">Description</label>
+         <p class="text-danger ms-3 mt-2 d-none">* Comment must be more than 10 letters</p>
+      </div>
+
+      <div class="mb-3">
+        <label for="productImageInput" class="form-label" style="font-size: 13px;">Choose A Product Image</label>
+        <input class="form-control" type="file" id="productImageInput" accept="image/*" onchange="validateImage(productImageInput)">
+         <p class="text-danger ms-3 mt-2 d-none">* Please Choose An Image</p>
+      </div>
+
+      <button type="button"  id="addProductButton"  onclick="addProduct()" class="btn btn-primary mb-3">Add Product</button>
+      <button type="button"  id="updateProductButton"  onclick="updateProduct()" class="btn btn-info text-white d-none mb-3">Update Product</button>
+
+
+      <div class="input-group flex-nowrap w-75 mx-auto">
+        <span class="input-group-text" ><i class="fa-solid fa-magnifying-glass  mx-auto"></i></span>
+        <input type="search" oninput="searchProducts()" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="addon-wrapping" id="searchProduct" >
+      </div>
+     </form>
+
+
+    <div class="row g-4 mt-5 mb-5 "  id="cardContainer">
+      </div> 
+     
+    </div>
+  </div>
+
+
+
+</main>
+
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>
